@@ -442,9 +442,14 @@
 .hero__stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.4;
-  border-radius: var(--radius-l);
-  background: linear-gradient(158deg, var(--accent) 0%, var(--accent-deep) 100%);
+  aspect-ratio: 501 / 302;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.page-hero .hero__stage {
+  aspect-ratio: 355 / 276;
+  max-width: 320px;
 }
 
 /* Fijne korrel over grote kleurvlakken, zoals verf op een muur. */
@@ -464,8 +469,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
+  object-fit: contain;
+  object-position: bottom;
 }
 
 .hero__figure .badge-circle {
@@ -476,8 +481,18 @@
 
 .hero__thumbs {
   display: grid;
+  grid-area: 2 / 1;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-4);
+}
+
+.hero__figure > .seal {
+  position: relative;
+  grid-area: 2 / 1;
+  place-self: center;
+  inset: auto;
+  margin: 0;
+  pointer-events: none;
 }
 
 .photo-card {
@@ -1290,30 +1305,25 @@
 
 /* ---------- Mensen ---------- */
 
-/* Vier kaarten: een rij op een computer, twee keer twee op een tablet. */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
+  text-align: center;
 }
 
-@media (min-width: 62rem) {
-  .team-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media (max-width: 34rem) {
+@media (max-width: 42rem) {
   .team-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-7);
   }
 }
 
 .person img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-m);
+  width: min(100%, 176px);
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .person__body {

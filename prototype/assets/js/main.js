@@ -271,7 +271,7 @@ function initKopschaduw() {
    Foto's uit dezelfde collage of galerij vormen een reeks waar je doorheen bladert. */
 function initVergroten() {
   const fotos = [...document.querySelectorAll("main img")].filter(
-    (foto) => !foto.closest("a, button, .fotoband, .page-hero, .hero__stage, .person") && !/\.svg$/i.test(foto.getAttribute("src") || "")
+    (foto) => !foto.closest("a, button, .fotoband, .page-hero, .hero__stage, .person, .trust__faces") && !/\.svg$/i.test(foto.getAttribute("src") || "")
   );
   if (!fotos.length || typeof HTMLDialogElement !== "function") return;
 
